@@ -34,7 +34,12 @@ interface DatabaseSchema {
   notifications?: AppNotification[];
 }
 
-const DATA_DIR = path.join(process.cwd(), 'data');
+const IS_NETLIFY = process.env.NETLIFY === 'true';
+
+const DATA_DIR = IS_NETLIFY
+  ? '/tmp/autodigitalshowroom'
+  : path.join(process.cwd(), 'data');
+
 const DB_FILE = path.join(DATA_DIR, 'database.json');
 
 function ensureDataFile(): DatabaseSchema {
