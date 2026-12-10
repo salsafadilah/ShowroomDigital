@@ -33,11 +33,8 @@ interface DatabaseSchema {
   testDrives?: TestDrive[];
   notifications?: AppNotification[];
 }
-
-const IS_NETLIFY = process.env.NETLIFY === 'true';
-
-const DATA_DIR = IS_NETLIFY
-  ? '/tmp/autodigitalshowroom'
+const DATA_DIR = process.env.NODE_ENV === 'production'
+  ? '/tmp/autodigitalshowroom-data'
   : path.join(process.cwd(), 'data');
 
 const DB_FILE = path.join(DATA_DIR, 'database.json');
